@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=75.0", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cloudflare-zt-mcp-server"
+version = "0.1.0"
+description = "MCP Server for Cloudflare Zero Trust APIs"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "mcp[cli]>=1.0.0",
+    "httpx>=0.27.0",
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.0.0",
+]
+
+[project.scripts]
+cloudflare-zt-mcp-server = "cloudflare_zt_mcp_server.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 88
+target-version = ["py312"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
