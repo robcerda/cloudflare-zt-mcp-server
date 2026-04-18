@@ -16,6 +16,7 @@ from cloudflare_zt_mcp_server.tools.dlp import register_dlp_tools
 from cloudflare_zt_mcp_server.tools.networks import register_network_tools
 from cloudflare_zt_mcp_server.tools.risk_scoring import register_risk_scoring_tools
 from cloudflare_zt_mcp_server.tools.connectivity import register_connectivity_tools
+from cloudflare_zt_mcp_server.tools.logging import register_logging_tools
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -67,6 +68,7 @@ register_dlp_tools(mcp)
 register_network_tools(mcp)
 register_risk_scoring_tools(mcp)
 register_connectivity_tools(mcp)
+register_logging_tools(mcp)
 
 app = mcp
 

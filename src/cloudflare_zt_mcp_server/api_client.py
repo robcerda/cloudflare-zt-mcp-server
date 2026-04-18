@@ -105,6 +105,24 @@ def api_delete(path: str) -> str:
         return _format_response(result)
 
 
+GRAPHQL_URL = "https://api.cloudflare.com/client/v4/graphql"
+
+
+def graphql_query(query: str, variables: dict[str, Any] | None = None) -> str:
+    token, _ = _get_config()
+    body: dict[str, Any] = {"query": query}
+    if variables:
+        body["variables"] = variables
+    with httpx.Client(timeout=30.0) as client:
+        resp = client.post(GRAPHQL_URL, headers=_headers(token), json=body)
+        resp.raise_for_status()
+        data = resp.json()
+        if data.get("errors"):
+            msgs = "; ".join(e.get("message", str(e)) for e in data["errors"])
+            raise RuntimeError(f"GraphQL error: {msgs}")
+        return _format_response(data.get("data"))
+
+
 def api_get_raw(path: str, params: dict[str, Any] | None = None) -> Any:
     """Returns the raw result object instead of formatted JSON string."""
     token, account_id = _get_config()
