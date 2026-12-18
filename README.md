@@ -40,7 +40,7 @@ A Model Context Protocol (MCP) server for managing Cloudflare Zero Trust from Cl
          "args": [
            "run",
            "--with",
-           "mcp[cli]",
+           "mcp[cli]<2",
            "--with-editable",
            "/path/to/your/cloudflare-zt-mcp-server",
            "mcp",
@@ -79,7 +79,7 @@ A Model Context Protocol (MCP) server for managing Cloudflare Zero Trust from Cl
          "args": [
            "run",
            "--with",
-           "mcp[cli]",
+           "mcp[cli]<2",
            "--with-editable",
            "/path/to/your/cloudflare-zt-mcp-server",
            "mcp",
