@@ -35,7 +35,7 @@ def register_logging_tools(mcp: FastMCP) -> None:
         policy_name: str | None = None,
         location_name: str | None = None,
     ) -> str:
-        """Query Gateway DNS activity logs. Times are ISO-8601 UTC (e.g. '2026-04-17T00:00:00Z'). resolver_decision values: 1=allow, 2=block, 5=safeBrowsing, 9=allowedByCategory, 14=blockedByCategory."""
+        """Query Gateway DNS activity logs. Times are ISO-8601 UTC (e.g. '2026-04-17T00:00:00Z'). resolver_decision values (per Cloudflare Gateway logs docs): 3=blockedByCategory, 4=allowedOnNoLocation, 5=allowedOnNoPolicyMatch, 6=blockedAlwaysCategory, 7=overrideForSafeSearch, 8=overrideApplied, 9=blockedRule (matched a Block policy), 10=allowedRule (matched an Allow policy). Use policy_name to see which policy applied."""
         try:
             _, account_id = _get_config()
             filt = _build_filter(
